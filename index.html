@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MediRemind – Pengingat Penggunaan Obat &amp; Pemantauan Kepatuhan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <!-- 1. Judul dan subjudul -->
+    <header class="page-header">
+      <h1 class="app-title">MediRemind</h1>
+      <p class="app-subtitle">Sistem pengingat penggunaan obat dan pemantauan kepatuhan pasien</p>
+    </header>
+
+    <!-- 2. Kartu Simulasi waktu -->
+    <section class="card" aria-labelledby="heading-simulasi">
+      <h2 id="heading-simulasi" class="card-title">Simulasi waktu</h2>
+      <div class="sim-controls">
+        <div class="field-group sim-time-field">
+          <label for="sim-time" class="field-label">Jam sekarang (simulasi)</label>
+          <input type="time" id="sim-time" class="input-control" value="08:00">
+        </div>
+        <button type="button" id="btn-reset" class="btn btn-secondary">Reset data dummy</button>
+      </div>
+    </section>
+
+    <!-- 4. Kartu Fitur 1 – Input jadwal obat -->
+    <section class="card" aria-labelledby="heading-fitur-1">
+      <h2 id="heading-fitur-1" class="card-title">Input jadwal obat</h2>
+      <form id="form-jadwal" class="jadwal-form" novalidate>
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="input-pasien" class="field-label">Pasien (dummy)</label>
+            <input
+              type="text"
+              id="input-pasien"
+              class="input-control"
+              list="daftar-pasien-dummy"
+              placeholder="Contoh: Pasien A"
+              autocomplete="off"
+            >
+            <datalist id="daftar-pasien-dummy">
+              <option value="Pasien A"></option>
+              <option value="Pasien B"></option>
+              <option value="Pasien C"></option>
+            </datalist>
+          </div>
+
+          <div class="field-group">
+            <label for="input-obat" class="field-label">Nama obat</label>
+            <input
+              type="text"
+              id="input-obat"
+              class="input-control"
+              placeholder="Contoh: Amlodipin 5 mg"
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="input-dosis" class="field-label">Dosis</label>
+            <input
+              type="text"
+              id="input-dosis"
+              class="input-control"
+              placeholder="Contoh: 1 tablet"
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="field-group">
+            <label for="input-jam" class="field-label">Jam minum</label>
+            <input
+              type="time"
+              id="input-jam"
+              class="input-control"
+              value="12:00"
+            >
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="btn-tambah" class="btn btn-primary">Tambah jadwal</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 5. Kartu Fitur 2 – Pengingat hari ini -->
+    <section class="card" aria-labelledby="heading-fitur-2">
+      <h2 id="heading-fitur-2" class="card-title">Pengingat hari ini</h2>
+      <div id="reminder-banner" class="reminder-banner" role="status" aria-live="polite" hidden></div>
+      <ul id="schedule-list" class="schedule-list" aria-live="polite"></ul>
+      <p id="schedule-empty" class="empty-state" hidden>Belum ada jadwal obat. Tambahkan jadwal melalui formulir di atas.</p>
+    </section>
+
+    <!-- 6. Kartu Fitur 3 – Rekap kepatuhan -->
+    <section class="card" aria-labelledby="heading-fitur-3">
+      <h2 id="heading-fitur-3" class="card-title">Rekap kepatuhan</h2>
+
+      <div class="compliance-hero">
+        <span id="compliance-percent" class="compliance-percent">0%</span>
+        <span class="compliance-label">Tingkat kepatuhan tercatat</span>
+      </div>
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        aria-labelledby="heading-fitur-3"
+      >
+        <div id="compliance-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <p id="compliance-summary" class="compliance-summary">Sudah diminum: 0 · Terlewat: 0 · Belum dicatat: 0</p>
+
+      <div class="table-wrapper">
+        <table class="compliance-table">
+          <thead>
+            <tr>
+              <th scope="col">Pasien</th>
+              <th scope="col">Diminum</th>
+              <th scope="col">Terlewat</th>
+              <th scope="col">Kepatuhan</th>
+            </tr>
+          </thead>
+          <tbody id="compliance-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
